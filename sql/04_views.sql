@@ -1,10 +1,29 @@
 CREATE OR REPLACE VIEW tr17_item_options AS
-SELECT io.item_id,
-       LISTAGG(mo.description, ', ' ON OVERFLOW TRUNCATE '...')
-           WITHIN GROUP (ORDER BY mo.option_id) AS preparation_options
-FROM OrderItemOption io
-JOIN MenuOption mo ON mo.option_id = io.option_id
-GROUP BY io.item_id;
+WITH option_sizes AS (
+    SELECT io.item_id, mo.option_id, mo.description,
+           LENGTHB(mo.description) + LENGTHB(', ') AS bytes_with_separator
+    FROM OrderItemOption io
+    JOIN MenuOption mo ON mo.option_id = io.option_id
+), option_totals AS (
+    SELECT item_id, option_id, description,
+           SUM(bytes_with_separator) OVER (
+               PARTITION BY item_id ORDER BY option_id ROWS UNBOUNDED PRECEDING
+           ) - LENGTHB(', ') AS running_bytes,
+           SUM(bytes_with_separator) OVER (PARTITION BY item_id) - LENGTHB(', ') AS total_bytes
+    FROM option_sizes
+)
+-- Oracle 11g caps LISTAGG at 4,000 bytes. For overflow, reserve space for
+-- the separator, ellipsis and up to 24 characters for the omitted count.
+SELECT item_id,
+       LISTAGG(
+           CASE WHEN running_bytes <= CASE WHEN total_bytes <= 4000 THEN 4000 ELSE 3971 END
+                THEN description END, ', '
+       ) WITHIN GROUP (ORDER BY option_id) ||
+       CASE WHEN MAX(total_bytes) > 4000
+            THEN ', ...(' || COUNT(CASE WHEN running_bytes > 3971 THEN 1 END) || ')' END
+           AS preparation_options
+FROM option_totals
+GROUP BY item_id;
 
 CREATE OR REPLACE VIEW tr17_order_line_balance AS
 SELECT i.order_id, i.item_id, i.menu_code, m.name AS item_name, i.remark,

@@ -23,6 +23,7 @@ BEGIN
     drop_object('DROP VIEW tr17_order_line_balance', -942);
     drop_object('DROP VIEW tr17_item_options', -942);
     drop_object('DROP PACKAGE tr17_pos', -4043);
+    drop_object('DROP FUNCTION tr17_json_string', -4043);
     drop_object('DROP TABLE PaymentItem PURGE', -942);
     drop_object('DROP TABLE Payment PURGE', -942);
     drop_object('DROP TABLE Cancellation PURGE', -942);
@@ -38,6 +39,19 @@ BEGIN
     drop_object('DROP TABLE Attendance PURGE', -942);
     drop_object('DROP TABLE Staff PURGE', -942);
     drop_object('DROP TABLE Role PURGE', -942);
+    drop_object('DROP SEQUENCE tr17_paymentitem_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_payment_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_cancellation_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_updateitem_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_orderitemoption_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_orderitem_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_customerorder_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_discount_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_menuitemoption_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_menuoption_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_attendance_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_staff_seq', -2289);
+    drop_object('DROP SEQUENCE tr17_role_seq', -2289);
     dbms_output.put_line('TR17 objects dropped.');
 END;
 /

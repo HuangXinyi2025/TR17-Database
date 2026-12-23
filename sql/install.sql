@@ -6,10 +6,14 @@ PROMPT Creating TR17 tables and indexes
 @@01_schema.sql
 PROMPT Loading the sample workbook records
 @@02_seed.sql
+PROMPT Installing generated keys
+@@02_generated_keys.sql
 PROMPT Installing the workflow package and history guards
 @@03_workflows.sql
 PROMPT Installing reporting views
 @@04_views.sql
+PROMPT Installing JSON export support
+@@08_export_support.sql
 
 DECLARE
     l_invalid NUMBER;
