@@ -12,7 +12,7 @@ WITH option_sizes AS (
            SUM(bytes_with_separator) OVER (PARTITION BY item_id) - LENGTHB(', ') AS total_bytes
     FROM option_sizes
 )
--- Oracle 11g caps LISTAGG at 4,000 bytes. For overflow, reserve space for
+-- Keep the list within 4,000 bytes. For overflow, reserve space for
 -- the separator, ellipsis and up to 24 characters for the omitted count.
 SELECT item_id,
        LISTAGG(

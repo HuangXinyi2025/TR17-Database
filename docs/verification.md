@@ -2,9 +2,9 @@
 
 The implementation was exercised in Oracle AI Database 26ai Free, release 23.26.4.0.0. The live schema is `TR17` in `FREEPDB1`. Windows SQLcl connected over `127.0.0.1:1521` with the project account and read all nine sample orders.
 
-## Oracle 11g XE compatibility revision
+## Assignment database verification
 
-The revised scripts replace identity columns, the newer `LISTAGG` overflow syntax, and SQL/JSON generation with features available in Oracle 11g Release 2. A fresh installation ran through the bundled SQL*Plus client on Oracle Database 11g XE 11.2.0.2.0 at `127.0.0.1:1522/XE`. The `TR17` schema contained 15 tables, 159 sample rows and zero invalid objects. The existing verification script passed, all reports and the demo ran, and the full export matched the original JSON for all 159 sample records.
+A fresh installation ran through SQL*Plus on the assignment database at `127.0.0.1:1522/XE`. The `TR17` schema contained 15 tables, 159 sample rows and zero invalid objects. The verification script passed, all reports and the demo ran, and the full export matched the original JSON for all 159 sample records.
 
 The revised scripts also passed regression checks in temporary schemas on 26ai Free. Those checks covered reset and reinstall, the export date filter, access restrictions, escaping and option-list overflow.
 

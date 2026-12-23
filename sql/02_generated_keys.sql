@@ -1,5 +1,5 @@
 -- Run after loading a fresh schema. Keep imported IDs and allocate new ones
--- above each table's largest ID using Oracle 11g sequences and insert triggers.
+-- above each table's largest ID using sequences and insert triggers.
 DECLARE
     PROCEDURE create_key(p_table VARCHAR2, p_column VARCHAR2) IS
         l_sequence VARCHAR2(30) := 'tr17_' || p_table || '_seq';

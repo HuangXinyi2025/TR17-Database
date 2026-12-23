@@ -1,4 +1,4 @@
--- TR17 Assignment 2. Run in the project schema in Oracle Database 11g XE or later.
+-- TR17 Assignment 2. Run as the project schema owner.
 -- The workbook uses the original IDs. Generated IDs are aligned after loading it.
 ALTER SESSION SET TIME_ZONE = 'Asia/Kuala_Lumpur';
 

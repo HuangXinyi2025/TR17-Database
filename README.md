@@ -1,12 +1,12 @@
 # TR17 database project
 
-Assignment 2 implements the Tiffin Room 17 café ordering and POS database for Oracle Database 11g Release 2 Express Edition (XE). The design covers menu items and preparation options, customer orders, payment allocations, cancellation approvals, staff and attendance.
+Assignment 2 implements the Tiffin Room 17 café ordering and POS database using Oracle Database. The design covers menu items and preparation options, customer orders, payment allocations, cancellation approvals, staff and attendance.
 
-## Assignment Oracle 11g XE connection
+## Assignment database connection
 
-On the configured Windows PC, connect as the `TR17` project user to `127.0.0.1:1522` using `XE` as the service name. Port 1522 lets 11g XE run alongside the Oracle 26ai development container on port 1521. The project credential is saved under the Windows user's profile at `%LOCALAPPDATA%\TR17\Oracle11gXEProject.credential.xml`.
+On the configured Windows PC, connect as the `TR17` project user to `127.0.0.1:1522` using `XE` as the service name. The development container uses port 1521.
 
-In desktop SQL Developer, choose **Service Name** on the Basic connection screen. A standard 11g XE installation defaults to port 1521, so use the host and port provided by the lab if working there. SQL*Plus from the 11g XE installation can also run the scripts below.
+In desktop SQL Developer, choose **Service Name** on the Basic connection screen. Use the connection settings provided by the lab if working there. SQL*Plus can also run the scripts below.
 
 If a fresh project account is needed, have an Oracle administrator create it and assign a tablespace quota. Below is an example for the default `USERS` tablespace. Choose a private password when creating the account.
 
@@ -88,4 +88,4 @@ Show the `CustomerOrder`, `Payment` and `PaymentItem` tables briefly, then run t
 - [Design Database Function](https://docs.google.com/document/d/1xn_c2K9baH85Dpg5ER1MWIh4bGBEFfw6VL_sR7pzMZ8/edit?tab=t.0)
 - [TR17 Interview Summary](https://docs.google.com/document/d/1V1fmEisDoZhxByWzH-3NwmL5hufBAVN2mKMz4R2-7F0/edit?tab=t.azcpb7uqnr18)
 - Sample records from `TR17_sample_data.xlsx` and delivery requirements from `DB_Assignment 2026 (1).doc`.
-- [Oracle Database 11g XE schema accounts](https://docs.oracle.com/cd/E17781_01/server.112/e18804/users_secure.htm) and [Oracle 11g sequence pseudocolumns](https://docs.oracle.com/html/E26088_02/pseudocolumns002.htm).
+- [Oracle schema accounts](https://docs.oracle.com/cd/E17781_01/server.112/e18804/users_secure.htm) and [Oracle sequence pseudocolumns](https://docs.oracle.com/html/E26088_02/pseudocolumns002.htm).

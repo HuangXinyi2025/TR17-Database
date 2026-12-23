@@ -1,4 +1,4 @@
--- Encode a SQL string as one JSON value without SQL/JSON functions (11g XE).
+-- Encode a SQL string as one JSON value.
 CREATE OR REPLACE FUNCTION tr17_json_string(p_value VARCHAR2)
 RETURN VARCHAR2 DETERMINISTIC IS
     l_escaped VARCHAR2(32767);
